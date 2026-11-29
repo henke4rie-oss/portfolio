@@ -9,7 +9,7 @@ export const site = {
   location: "South Africa",
   github: "https://github.com/henke4rie-oss",
   // Public email shown as a mail icon. Leave "" to hide it (contact form still works).
-  email: "",
+  email: "henke.dev@outlook.com",
   // TODO: put your LinkedIn URL here, or set to "" to hide the icon
   linkedin: "https://www.linkedin.com/in/henke-fourie-05115240a/",
   // TODO: sign up free at formspree.io, create a form, paste the ID here
