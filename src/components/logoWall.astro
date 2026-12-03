@@ -2,7 +2,6 @@
 import * as icons from "simple-icons";
 import { stack } from "@/site";
 
-// Look up each icon's SVG path by its simple-icons export name
 const paths = stack.map((t) =>
   t.icon ? (icons as Record<string, { path: string }>)[t.icon]?.path : undefined
 );
