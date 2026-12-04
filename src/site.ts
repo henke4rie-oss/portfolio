@@ -49,7 +49,7 @@ export const projects: Project[] = [
     stack: ["FastAPI", "PostgreSQL", "Docker"],
     status: "Live demo",
     repo: "https://github.com/henke4rie-oss/invoice-app",
-    demo: "https://invoice-app-3vb5.onrender.com",
+    demo: "https://invoice-app-1-y99m.onrender.com",
   },
   {
     title: "logistics-api",
