@@ -4,8 +4,8 @@
 <!-- Block keys: does, entry, consts (tunable values), files, gotchas. -->
 
 **What:** one-page static portfolio (Home, Projects, Contact) on GitHub Pages, plus a cron that keeps the abattoir-ops demo awake.
-**Stack:** Astro 7 (static), React 19 islands, Tailwind 3, TypeScript strict, pnpm. No tests; CI = lint + `astro check` + build.
-**Run:** `pnpm dev` (http://localhost:4321/portfolio/). **Check:** `pnpm lint`, `pnpm typecheck`, `pnpm build`.
+**Stack:** Astro 7 (static), React 19 islands, Tailwind 3, TypeScript strict + `noUncheckedIndexedAccess`, type-aware typescript-eslint on .ts/.tsx, pnpm. No tests; CI = `scripts/check.sh` + lint + `astro check` + build.
+**Run:** `pnpm dev` (http://localhost:4321/portfolio/). **Check (must pass):** `bash scripts/check.sh` (runs `pnpm typecheck` + `pnpm lint`), then `pnpm build`.
 
 ## Index
 | ID | Feature | Entry |
@@ -21,6 +21,7 @@
 ## Where to change X
 | To change | Edit | Also touch |
 |---|---|---|
+| Type/lint rules | `tsconfig.json`, `eslint.config.js`, `scripts/check.sh` | `docs/adr/002-strict-types-and-type-aware-lint.md`, `.github/workflows/ci.yml` (check.sh step), `.pre-commit-config.yaml` |
 | Add/edit/remove a project card | `src/site.ts::projects` (fields in `src/site.ts::Project`) | nothing; `demo` adds a live-demo button |
 | Name, role, tagline, location | `src/site.ts::site` | |
 | GitHub / LinkedIn / email links | `src/site.ts::site` (`github`, `linkedin`, `email`; "" hides the icon) | |
@@ -66,7 +67,7 @@ files: `src/components/contact.astro`, `src/components/footer.astro`
 gotchas: footer credit is required by the MIT template licence (`LICENSE`); keep it.
 
 ## F7 Workflows
-files: `.github/workflows/ci.yml` (lint, typecheck, build, report-only audit, gitleaks), `.github/workflows/deploy-pages.yml` (push to main builds `dist` and deploys), `.github/workflows/keep-abattoir-awake.yml` (curl every 10 min at :07,:17.., timeout inline 90s, 3 retries), `scripts/check_feature_map.py` (map checker, stdlib Python, not run by CI)
+files: `.github/workflows/ci.yml` (`scripts/check.sh`, lint, typecheck, build, report-only audit, gitleaks), `.github/workflows/deploy-pages.yml` (push to main builds `dist` and deploys), `.github/workflows/keep-abattoir-awake.yml` (curl every 10 min at :07,:17.., timeout inline 90s, 3 retries), `scripts/check_feature_map.py` (map checker, stdlib Python, not run by CI), `scripts/check.sh` (strict types + lint gate, copied from the playbook; CI and pre-commit run it)
 gotchas: cron minutes avoid :00/:30 on purpose (busy GitHub slots).
 
-Repo files that are not code: `README.md`, `TODO.md`, `CLAUDE.md`, `AGENTS.md`, `docs/adr/` (decision records), `eslint.config.js`, `.pre-commit-config.yaml` (gitleaks), `.claude/settings.json`, `LICENSE`, `CODE_OF_CONDUCT.md`.
+Repo files that are not code: `README.md`, `TODO.md`, `CLAUDE.md`, `AGENTS.md`, `docs/adr/` (decision records), `eslint.config.js`, `.pre-commit-config.yaml` (gitleaks + local check.sh hook), `.claude/settings.json`, `LICENSE`, `CODE_OF_CONDUCT.md`.
