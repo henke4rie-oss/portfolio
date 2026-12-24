@@ -27,7 +27,7 @@
 | Contact form target | `src/site.ts::site` (`formspreeId`) | |
 | Skills accordion | `src/site.ts::skills` | |
 | Scrolling stack strip | `src/site.ts::stack` (`icon` = simple-icons export name) | |
-| Colours | CSS vars in `src/layouts/Layout.astro` (`--background`, `--sec`, `--white`) | glitch colours in `src/components/home.astro` |
+| Colours | CSS vars in `src/layouts/Layout.astro` (`--sec` is the purple accent, `--background`, `--white`) | glitch colours in `src/components/home.astro` |
 | Font | `src/layouts/Layout.astro` (`@fontsource-variable/montserrat` import + `font-family`) | `package.json` |
 | Hero headline text | `src/components/home.astro` (h1 is hard-coded) | |
 | Add a page section | new `src/components/` file with `<section id=...>`, import in `src/pages/index.astro` | `src/components/nav.astro::navItems` |
