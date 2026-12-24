@@ -24,23 +24,24 @@
 | Add/edit/remove a project card | `src/site.ts::projects` (fields in `src/site.ts::Project`) | nothing; `demo` adds a live-demo button |
 | Name, role, tagline, location | `src/site.ts::site` | |
 | GitHub / LinkedIn / email links | `src/site.ts::site` (`github`, `linkedin`, `email`; "" hides the icon) | |
-| Contact form target | `src/site.ts::site` (`formspreeId`) | |
-| Skills accordion | `src/site.ts::skills` | |
-| Scrolling stack strip | `src/site.ts::stack` (`icon` = simple-icons export name) | |
-| Colours | CSS vars in `src/layouts/Layout.astro` (`--sec` is the purple accent, `--background`, `--white`) | glitch colours in `src/components/home.astro` |
+| Contact form target | `src/site.ts::site` (`formspreeId` "mzerrbzv") | read only by `src/components/contact.astro` form action `https://formspree.io/f/${site.formspreeId}` |
+| Skills accordion items | `src/site.ts::skills` (4 categories -> string lists) | long list: raise `max-h-[500px]` in `src/React/SkillsList.tsx` |
+| Stack strip items | `src/site.ts::stack` (`{ name, icon? }`, `icon` = simple-icons export, e.g. "siPython") | wrong icon name = text only, no error (F4) |
+| Stack strip speed | `src/components/logoWall.astro` `.animate-scroll` (60s; 50s at min-width 768px) | keyframes `scroll` in same file |
+| Colours | CSS vars in `src/layouts/Layout.astro` (`--sec` #a476ff accent, `--background` #101010, `--white` #dfdfdf) | glitch colours in `src/components/home.astro` |
 | Font | `src/layouts/Layout.astro` (`@fontsource-variable/montserrat` import + `font-family`) | `package.json` |
 | Hero headline text | `src/components/home.astro` (h1 is hard-coded) | |
 | Add a page section | new `src/components/` file with `<section id=...>`, import in `src/pages/index.astro` | `src/components/nav.astro::navItems` |
-| Site URL / base path | `astro.config.mjs` (`site`, `base`) | `src/site.ts::site` (`siteUrl`) |
+| Site URL / base path (custom domain, repo rename) | `astro.config.mjs` (`site` "https://henke4rie-oss.github.io", `base` "/portfolio") | `src/site.ts::site` `siteUrl` ("https://henke4rie-oss.github.io/portfolio/"; feeds canonical, og:url, JSON-LD in `src/layouts/Layout.astro`); favicon there uses `BASE_URL`; `.github/workflows/deploy-pages.yml` targets GitHub Pages |
 | Keep-awake schedule / target | `.github/workflows/keep-abattoir-awake.yml` (`cron`, curl URL) | |
 
 ## F1 Site content
 does: single source for every personal string; all components import from it.
 entry: `src/site.ts::site`, `src/site.ts::projects`, `src/site.ts::stack`, `src/site.ts::skills`
-gotchas: `Project.video` exists but no component renders it yet.
+gotchas: `Project.video` exists but no component renders it yet. `siteUrl` duplicates `astro.config.mjs` `site`+`base`; change both.
 
 ## F2 Page shell
-does: html head (title, description, canonical, Open Graph, JSON-LD Person), global CSS vars, scrollbar, selection colour.
+does: html head (title, description; canonical, og:url and JSON-LD Person `url` all = `site.siteUrl`), favicon `${BASE_URL}/favicon.png`, global CSS vars, scrollbar, selection colour.
 entry: `src/pages/index.astro` (stacks Nav, Home, Projects, Contact, Footer), `src/layouts/Layout.astro`
 files: `astro.config.mjs` (`@` alias to `src`, port inline 4321), `tailwind.config.mjs` (extra keyframes, unused), `tsconfig.json`, `src/env.d.ts`
 gotchas: `public/svg/` and `public/fonts/` are leftover template assets; nothing references them.
@@ -53,15 +54,17 @@ gotchas: uses `--component-bg`, which is never defined. Duplicate `<style>` bloc
 
 ## F4 Home
 does: hero text + icon links, scrolling stack strip, skills accordion, canvas letter-glitch art.
-files: `src/components/home.astro` (glitch props `glitchColors`, `glitchSpeed`), `src/components/logoWall.astro` (scroll inline 60s, 50s at md), `src/React/SkillsList.tsx` (one open item at a time), `src/React/LetterGlitch.tsx`
-consts: `src/React/LetterGlitch.tsx::fontSize`, `src/React/LetterGlitch.tsx::charWidth`, `src/React/LetterGlitch.tsx::charHeight`, `src/React/LetterGlitch.tsx::lettersAndSymbols`; 5% of letters per tick inline 0.05 in `src/React/LetterGlitch.tsx::updateLetters`
+files: `src/components/home.astro` (mounts `<SkillsList skills={skills} client:load />` and `<LetterGlitch>` with `glitchColors` ["#5e4491","#A476FF","#241a38"], `glitchSpeed` 33), `src/components/logoWall.astro` (stack strip), `src/React/SkillsList.tsx` ("What I do?" accordion), `src/React/LetterGlitch.tsx`
+consts: `src/React/LetterGlitch.tsx::fontSize` (16), `src/React/LetterGlitch.tsx::charWidth` (10), `src/React/LetterGlitch.tsx::charHeight` (20), `src/React/LetterGlitch.tsx::lettersAndSymbols`; 5% of letters per tick inline 0.05 in `src/React/LetterGlitch.tsx::updateLetters`; scroll inline 60s (50s at min-width 768px) on `.animate-scroll` in `src/components/logoWall.astro`
+flow: strip: `src/components/logoWall.astro` does `import * as icons from "simple-icons"`, looks up `icons[t.icon]?.path`, renders `[...stack, ...stack]` and keyframes `scroll` moves it -50% (seamless loop; 2nd copy aria-hidden). Accordion: `src/React/SkillsList.tsx` `openItem` state, one category open at a time; data from `src/site.ts::skills`.
+gotchas: unknown `icon` name -> `?.path` undefined -> silently text only. Open accordion panel capped by inline `max-h-[500px]` + `overflow-hidden` on the card, so a long list is cut off; category label truncates at `max-w-[200px]` on mobile.
 
 ## F5 Projects
 does: two-column cards from `projects`: stack chips, summary, title, status, repo button, optional demo button; "More on GitHub" link.
 entry: `src/components/projects.astro`
 
 ## F6 Contact + footer
-does: Formspree POST form, inline script swaps form for a thank-you on success, alert on error; footer with year and template credit.
+does: Formspree POST form (action `https://formspree.io/f/${site.formspreeId}`), inline script `fetch`es it, swaps form for a thank-you on success, alert on error; footer with year and template credit.
 files: `src/components/contact.astro`, `src/components/footer.astro`
 gotchas: footer credit is required by the MIT template licence (`LICENSE`); keep it.
 
