@@ -66,8 +66,7 @@ files: `src/components/contact.astro`, `src/components/footer.astro`
 gotchas: footer credit is required by the MIT template licence (`LICENSE`); keep it.
 
 ## F7 Workflows
-files: `.github/workflows/ci.yml` (lint, typecheck, build, report-only audit, gitleaks), `.github/workflows/deploy-pages.yml` (push to main builds `dist` and deploys), `.github/workflows/keep-abattoir-awake.yml` (curl every 10 min at :07,:17.., timeout inline 90s, 3 retries)
-files+: `scripts/check_feature_map.py` (map checker, stdlib Python, not run by CI).
+files: `.github/workflows/ci.yml` (lint, typecheck, build, report-only audit, gitleaks), `.github/workflows/deploy-pages.yml` (push to main builds `dist` and deploys), `.github/workflows/keep-abattoir-awake.yml` (curl every 10 min at :07,:17.., timeout inline 90s, 3 retries), `scripts/check_feature_map.py` (map checker, stdlib Python, not run by CI)
 gotchas: cron minutes avoid :00/:30 on purpose (busy GitHub slots).
 
 Repo files that are not code: `README.md`, `TODO.md`, `CLAUDE.md`, `AGENTS.md`, `docs/adr/` (decision records), `eslint.config.js`, `.pre-commit-config.yaml` (gitleaks), `.claude/settings.json`, `LICENSE`, `CODE_OF_CONDUCT.md`.
