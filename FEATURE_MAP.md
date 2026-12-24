@@ -21,7 +21,7 @@
 ## Where to change X
 | To change | Edit | Also touch |
 |---|---|---|
-| Add/edit/remove a project card | `src/site.ts::projects` (fields in `src/site.ts::Project`) | nothing; `demo` adds a live-demo button |
+| Add/edit/remove a project card | `src/site.ts::projects` (fields in `src/site.ts::Project`; only invoice-app sets `demo`, none sets `video`) | nothing; `demo` adds a live-demo button. A `video` link also needs a new `{p.video && ...}` button in `src/components/projects.astro` (renders only `p.repo` + `p.demo`) |
 | Name, role, tagline, location | `src/site.ts::site` | |
 | GitHub / LinkedIn / email links | `src/site.ts::site` (`github`, `linkedin`, `email`; "" hides the icon) | |
 | Contact form target | `src/site.ts::site` (`formspreeId` "mzerrbzv") | read only by `src/components/contact.astro` form action `https://formspree.io/f/${site.formspreeId}` |
@@ -33,7 +33,7 @@
 | Hero headline text | `src/components/home.astro` (h1 is hard-coded) | |
 | Add a page section | new `src/components/` file with `<section id=...>`, import in `src/pages/index.astro` | `src/components/nav.astro::navItems` |
 | Site URL / base path (custom domain, repo rename) | `astro.config.mjs` (`site` "https://henke4rie-oss.github.io", `base` "/portfolio") | `src/site.ts::site` `siteUrl` ("https://henke4rie-oss.github.io/portfolio/"; feeds canonical, og:url, JSON-LD in `src/layouts/Layout.astro`); favicon there uses `BASE_URL`; `.github/workflows/deploy-pages.yml` targets GitHub Pages |
-| Keep-awake schedule / target | `.github/workflows/keep-abattoir-awake.yml` (`cron`, curl URL) | |
+| Keep-awake schedule / target | `.github/workflows/keep-abattoir-awake.yml`: cron `"7,17,27,37,47,57 * * * *"` (every 10 min, string); URL `https://abattoir-ops.onrender.com/` inline in the curl step (`--max-time 90 --retry 3 --retry-delay 15 --retry-all-errors`, s); job `timeout-minutes: 8`; concurrency group `keep-abattoir-awake` (no cancel) | no other copy; abattoir-ops is not a card in `src/site.ts::projects`; no tests |
 
 ## F1 Site content
 does: single source for every personal string; all components import from it.
@@ -69,7 +69,7 @@ files: `src/components/contact.astro`, `src/components/footer.astro`
 gotchas: footer credit is required by the MIT template licence (`LICENSE`); keep it.
 
 ## F7 Workflows
-files: `.github/workflows/ci.yml` (lint, typecheck, build, report-only audit, gitleaks), `.github/workflows/deploy-pages.yml` (push to main builds `dist` and deploys), `.github/workflows/keep-abattoir-awake.yml` (curl every 10 min at :07,:17.., timeout inline 90s, 3 retries), `scripts/check_feature_map.py` (map checker, stdlib Python, not run by CI)
+files: `.github/workflows/ci.yml` (lint, typecheck, build, report-only audit, gitleaks), `.github/workflows/deploy-pages.yml` (push to main builds `dist` and deploys), `.github/workflows/keep-abattoir-awake.yml` (values in "Where to change X"; also `workflow_dispatch`, `permissions: {}`), `scripts/check_feature_map.py` (map checker, stdlib Python, not run by CI)
 gotchas: cron minutes avoid :00/:30 on purpose (busy GitHub slots).
 
 Repo files that are not code: `README.md`, `TODO.md`, `CLAUDE.md`, `AGENTS.md`, `docs/adr/` (decision records), `eslint.config.js`, `.pre-commit-config.yaml` (gitleaks), `.claude/settings.json`, `LICENSE`, `CODE_OF_CONDUCT.md`.
