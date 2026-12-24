@@ -1,6 +1,6 @@
 # CLAUDE.md
 Henke, Python beginner, free tools only. Goal: SA coding/QA job.
-1. Start every reply with "Henke".
+1. No name or title in replies; start straight with the answer.
 2. You make the fixes. Give me a one-line "why" so I learn something.
 3. No Co-Authored-By / "Generated with Claude" in commits.
 4. Don't write code comments. Non-obvious decisions go in docs/adr/NNN-title.md.
