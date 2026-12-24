@@ -2,6 +2,7 @@
 <!-- For AI agents. Read this before searching. Paths are repo-relative; `file::name` = symbol in file. -->
 <!-- Keep it true: when a feature changes, update its block in the same commit, then run `python scripts/check_feature_map.py`. -->
 <!-- Block keys: does, entry, consts (tunable values), files, gotchas. -->
+**Values:** all constants and settings with readers, copies, tests and UNREAD flags: `TUNABLES.md` (from `scripts/gen_tunables.py`; CI fails if stale). Check it before changing a value.
 
 **What:** one-page static portfolio (Home, Projects, Contact) on GitHub Pages, plus a cron that keeps the abattoir-ops demo awake.
 **Stack:** Astro 7 (static), React 19 islands, Tailwind 3, TypeScript strict, pnpm. No tests; CI = lint + `astro check` + build.
