@@ -1,0 +1,6 @@
+# Agent notes: portfolio
+
+## Feature map
+- Read `FEATURE_MAP.md` first: it says which file and symbol owns each section of the site, with a "Where to change X" table. Search only when the map has no answer, then add that answer to the map.
+- When a change adds, moves, renames or removes a component, file, workflow or tunable value, update its block in `FEATURE_MAP.md` in the same commit.
+- Before committing, run `python scripts/check_feature_map.py`. It must print 0 broken; add any UNMAPPED file it lists to a feature block.
